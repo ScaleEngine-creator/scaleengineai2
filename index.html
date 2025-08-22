@@ -1,0 +1,304 @@
+<!DOCTYPE html><html lang="ro">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>ScaleEngine AI — Automatizări cu AI pentru afaceri</title>
+  <meta name="description" content="Implementăm chatboți WhatsApp, rezervări automate și automatizări CRM. Mai multe leaduri, mai puțin efort. Programări rapide.">
+  <meta name="theme-color" content="#0b0f1a">
+  <!-- Open Graph -->
+  <meta property="og:title" content="ScaleEngine AI — Automatizări cu AI" />
+  <meta property="og:description" content="Chatboți, rezervări automate, CRM. Programează un apel gratuit." />
+  <meta property="og:type" content="website" />
+  <meta property="og:url" content="https://example.com" />  <style>
+    :root{
+      --bg:#0b0f1a;          /* fundal întunecat */
+      --panel:#0f172a;       /* panouri */
+      --text:#e5e7eb;        /* text deschis */
+      --muted:#94a3b8;       /* text secundar */
+      --brand:#3b82f6;       /* albastru electric */
+      --brand-2:#22d3ee;     /* cyan accent */
+      --ok:#22c55e;          /* verde */
+      --danger:#ef4444;      /* roșu */
+      --radius:1.25rem;      /* rounded-2xl */
+      --shadow:0 10px 30px rgba(0,0,0,.35);
+      --maxw:1100px;
+    }
+    *{box-sizing:border-box}
+    html{scroll-behavior:smooth}
+    body{
+      margin:0; font-family: ui-sans-serif, system-ui, -apple-system, Segoe UI, Roboto, Inter, "Helvetica Neue", Arial, "Noto Sans", "Liberation Sans", sans-serif;
+      background: radial-gradient(1200px 600px at 80% -10%, rgba(34,211,238,.15), transparent 60%),
+                  radial-gradient(900px 500px at 20% -10%, rgba(59,130,246,.25), transparent 60%),
+                  var(--bg);
+      color:var(--text);
+    }
+    a{color:inherit;text-decoration:none}
+    .container{max-width:var(--maxw);margin:0 auto;padding:0 20px}
+    header{
+      position:sticky; top:0; z-index:50;
+      backdrop-filter:saturate(140%) blur(8px);
+      background:rgba(11,15,26,.6);
+      border-bottom:1px solid rgba(148,163,184,.15);
+    }
+    .nav{display:flex;align-items:center;justify-content:space-between;height:64px}
+    .brand{display:flex;align-items:center;gap:10px;font-weight:700;letter-spacing:.2px}
+    .logo{width:28px;height:28px;border-radius:8px;background:linear-gradient(135deg,var(--brand),var(--brand-2));box-shadow:var(--shadow)}
+    .navlinks{display:flex;gap:18px;align-items:center}
+    .navlinks a{opacity:.9}
+    .btn{display:inline-flex;align-items:center;gap:10px;padding:12px 18px;border-radius:999px;border:1px solid rgba(148,163,184,.25);background:rgba(15,23,42,.6);transition:.2s;cursor:pointer}
+    .btn:hover{transform:translateY(-1px);border-color:rgba(59,130,246,.6);box-shadow:0 8px 22px rgba(59,130,246,.25)}
+    .btn.primary{background:linear-gradient(135deg,var(--brand),var(--brand-2));border-color:transparent;color:#00111a;font-weight:700}
+    .btn.ghost{background:transparent}
+    .hero{padding:100px 0 70px}
+    .hero .grid{display:grid;grid-template-columns:1.2fr .8fr;gap:40px;align-items:center}
+    h1{font-size:48px;line-height:1.05;margin:0 0 16px;font-weight:800}
+    .lead{font-size:18px;color:var(--muted);margin-bottom:26px}
+    .badges{display:flex;gap:10px;flex-wrap:wrap;margin-bottom:18px}
+    .badge{font-size:12px;border:1px solid rgba(148,163,184,.25);padding:6px 10px;border-radius:999px;color:#cbd5e1}
+    .card{
+      background:linear-gradient(180deg, rgba(15,23,42,.8), rgba(15,23,42,.6));
+      border:1px solid rgba(148,163,184,.15);
+      border-radius:var(--radius);
+      box-shadow:var(--shadow);
+    }
+    .illus{height:380px;border-radius:var(--radius);position:relative;overflow:hidden}
+    .illus::before{
+      content:"";position:absolute;inset:-40%;background:
+      radial-gradient(400px 400px at 20% 20%, rgba(59,130,246,.45), transparent 60%),
+      radial-gradient(350px 350px at 80% 80%, rgba(34,211,238,.35), transparent 60%),
+      radial-gradient(600px 300px at 50% 100%, rgba(59,130,246,.25), transparent 60%);
+      filter:blur(10px);
+      transform:rotate(8deg);
+    }
+    section{padding:64px 0}
+    .section-title{font-size:28px;margin:0 0 14px}
+    .muted{color:var(--muted)}
+    .grid-3{display:grid;grid-template-columns:repeat(3,1fr);gap:18px}
+    .grid-2{display:grid;grid-template-columns:repeat(2,1fr);gap:18px}
+    .item{padding:20px}
+    .item h3{margin:8px 0 6px;font-size:18px}
+    .check{width:18px;height:18px;border-radius:6px;background:linear-gradient(135deg,var(--ok),#16a34a);display:inline-block;margin-right:8px}
+
+    .process{counter-reset:step}
+    .step{position:relative;padding:20px}
+    .step::before{counter-increment:step;content:counter(step);position:absolute;top:18px;left:18px;width:28px;height:28px;border-radius:50%;display:grid;place-items:center;background:linear-gradient(135deg,var(--brand),var(--brand-2));color:#00111a;font-weight:800}
+    .step h4{margin:0 0 8px 40px}
+
+    .faq details{border:1px solid rgba(148,163,184,.15);border-radius:12px;padding:14px 16px;background:rgba(15,23,42,.5)}
+    .faq details summary{cursor:pointer;font-weight:600}
+    .faq details+details{margin-top:10px}
+
+    .contact form{display:grid;gap:12px}
+    input, textarea{width:100%;padding:12px 14px;border-radius:12px;border:1px solid rgba(148,163,184,.25);background:#0b1220;color:var(--text)}
+    label{font-size:14px;color:#cbd5e1}
+
+    footer{padding:40px 0;color:#94a3b8;border-top:1px solid rgba(148,163,184,.15)}
+
+    .float-wa{position:fixed;right:18px;bottom:18px;z-index:60}
+
+    @media (max-width: 900px){
+      .hero{padding:70px 0 40px}
+      .hero .grid{grid-template-columns:1fr}
+      h1{font-size:36px}
+      .grid-3{grid-template-columns:1fr}
+      .grid-2{grid-template-columns:1fr}
+    }
+  </style></head>
+<body>
+  <!-- Header -->
+  <header>
+    <div class="container nav">
+      <div class="brand"><span class="logo" aria-hidden="true"></span> ScaleEngine AI</div>
+      <nav class="navlinks" aria-label="Primary">
+        <a href="#servicii">Servicii</a>
+        <a href="#proces">Proces</a>
+        <a href="#faq">FAQ</a>
+        <a href="#programari" class="btn primary">Programează un apel</a>
+      </nav>
+    </div>
+  </header>  <!-- Hero -->  <section class="hero">
+    <div class="container">
+      <div class="grid">
+        <div>
+          <div class="badges">
+            <span class="badge">Automatizări • Chatboți • CRM</span>
+            <span class="badge">Romania • IMM</span>
+          </div>
+          <h1>Automatizări cu AI care îți cresc veniturile, nu volumul de muncă.</h1>
+          <p class="lead">Implementăm boți și fluxuri smart pentru programări, vânzări și suport — ca tu să muncești mai puțin și să câștigi mai mult.</p>
+          <div style="display:flex;gap:12px;flex-wrap:wrap">
+            <a href="#programari" class="btn primary" aria-label="Programează un apel">Programează un apel</a>
+            <a href="https://wa.me/40772097020" class="btn ghost" target="_blank" rel="noopener" aria-label="Scrie-ne pe WhatsApp">Scrie-ne pe WhatsApp</a>
+          </div>
+          <p class="muted" style="margin-top:10px;font-size:13px">Număr WhatsApp configurat în cod — schimbă-l cu al tău.</p>
+        </div>
+        <div class="card illus" aria-hidden="true"></div>
+      </div>
+    </div>
+  </section>  <!-- Servicii -->  <section id="servicii">
+    <div class="container">
+      <h2 class="section-title">Servicii</h2>
+      <p class="muted">Din briefing până la scalare — te acoperim cap-coadă.</p>
+      <div class="grid-3" style="margin-top:16px">
+        <div class="card item">
+          <h3><span class="check"></span>Chatbot WhatsApp pentru clinici</h3>
+          <p class="muted">Programări, memento-uri, triere pacienți, follow-up automat.</p>
+        </div>
+        <div class="card item">
+          <h3><span class="check"></span>Chatbot restaurante</h3>
+          <p class="muted">Rezervări automate, confirmări, liste de așteptare, recenzii.</p>
+        </div>
+        <div class="card item">
+          <h3><span class="check"></span>Automatizări CRM</h3>
+          <p class="muted">Lead capture, calificare, pipeline & reminder‑e cross‑canal.</p>
+        </div>
+        <div class="card item">
+          <h3><span class="check"></span>Plăți & facturare</h3>
+          <p class="muted">Stripe/Netopia, emitere facturi, reconcilieri automate.</p>
+        </div>
+        <div class="card item">
+          <h3><span class="check"></span>Asistenți AI e‑commerce</h3>
+          <p class="muted">Recomandări produse, suport 24/7, reducere tichete umane.</p>
+        </div>
+        <div class="card item">
+          <h3><span class="check"></span>Training & suport</h3>
+          <p class="muted">Onboarding echipă + SLA. Optimizări lunare.</p>
+        </div>
+      </div>
+    </div>
+  </section>  <!-- Proces -->  <section id="proces">
+    <div class="container">
+      <h2 class="section-title">Procesul nostru în 4 pași</h2>
+      <div class="grid-2 process" style="margin-top:16px">
+        <div class="card step">
+          <h4>Audit (30 min)</h4>
+          <p class="muted">Clarificăm obiectivele, canalele și KPI. Identificăm quick wins.</p>
+        </div>
+        <div class="card step">
+          <h4>Prototip</h4>
+          <p class="muted">Demo funcțional în 3–5 zile, testat pe date reale.</p>
+        </div>
+        <div class="card step">
+          <h4>Implementare</h4>
+          <p class="muted">Integrare cu CRM, site, plăți. Măsurăm conversii.</p>
+        </div>
+        <div class="card step">
+          <h4>Scalare</h4>
+          <p class="muted">Optimizări, rapoarte lunare și idei noi pentru creștere.</p>
+        </div>
+      </div>
+    </div>
+  </section>  <!-- Testimoniale -->  <section id="testimoniale">
+    <div class="container">
+      <h2 class="section-title">Ce spun clienții</h2>
+      <div class="grid-3" style="margin-top:16px">
+        <div class="card item">
+          <p>„Am dublat rezervările în 30 de zile.”</p>
+          <p class="muted">— Andreea, manager clinică</p>
+        </div>
+        <div class="card item">
+          <p>„Chatbotul preia 70% din întrebările repetitive.”</p>
+          <p class="muted">— Mihai, restaurant owner</p>
+        </div>
+        <div class="card item">
+          <p>„Setup rapid și suport excelent.”</p>
+          <p class="muted">— Ioana, e‑commerce lead</p>
+        </div>
+      </div>
+    </div>
+  </section>  <!-- FAQ -->  <section id="faq" class="faq">
+    <div class="container">
+      <h2 class="section-title">Întrebări frecvente</h2>
+      <details>
+        <summary>În cât timp vedem rezultate?</summary>
+        <p class="muted">De regulă în 2–4 săptămâni, în funcție de integrare și volum.</p>
+      </details>
+      <details>
+        <summary>Avem nevoie de programator?</summary>
+        <p class="muted">Nu, ne ocupăm noi cap‑coadă. Comunicăm pe WhatsApp/Email.</p>
+      </details>
+      <details>
+        <summary>Se pot integra cu softurile noastre?</summary>
+        <p class="muted">Da, prin API/Zapier/Make. Verificăm compatibilitatea în audit.</p>
+      </details>
+      <details>
+        <summary>Cum măsurați ROI?</summary>
+        <p class="muted">Setăm KPI (leaduri, rezervări, CPL) și raportăm lunar.</p>
+      </details>
+      <details>
+        <summary>Ce se întâmplă dacă ceva se strică?</summary>
+        <p class="muted">Monitorizare + suport. Remediere prioritară pe SLA.</p>
+      </details>
+      <details>
+        <summary>Există costuri lunare?</summary>
+        <p class="muted">Depinde de instrumente și volum. Oferim transparență completă.</p>
+      </details>
+    </div>
+  </section>  <!-- Programări -->  <section id="programari">
+    <div class="container">
+      <h2 class="section-title">Programează un apel</h2>
+      <p class="muted">Alege metoda preferată: formular (trimite mesaj pe WhatsApp) sau slot în calendar.</p>
+      <div class="grid-2" style="margin-top:16px">
+        <!-- Formular -> deschide WhatsApp cu mesaj precompletat (gratuit, fără backend) -->
+        <div class="card item contact">
+          <form id="contactForm" onsubmit="return sendWhatsApp(event)">
+            <div>
+              <label for="nume">Nume</label>
+              <input id="nume" name="nume" required placeholder="Numele tău" />
+            </div>
+            <div>
+              <label for="telefon">Telefon</label>
+              <input id="telefon" name="telefon" required placeholder="07XXXXXXXX" />
+            </div>
+            <div>
+              <label for="mesaj">Mesaj</label>
+              <textarea id="mesaj" name="mesaj" rows="4" placeholder="Spune-ne pe scurt ce ai nevoie"></textarea>
+            </div>
+            <button type="submit" class="btn primary">Trimite pe WhatsApp</button>
+            <p id="statusMsg" class="muted" style="margin:8px 0 0"></p>
+          </form>
+        </div><!-- Calendly (înlocuiește YOUR_HANDLE cu al tău) -->
+    <div class="card item" style="padding:0;overflow:hidden">
+      <iframe title="Programare 30 min" style="width:100%;height:520px;border:0" src="https://calendly.com/YOUR_HANDLE/30min?hide_event_type_details=1&hide_gdpr_banner=1"></iframe>
+    </div>
+  </div>
+</div>
+
+  </section>  <!-- Footer -->  <footer>
+    <div class="container" style="display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap">
+      <div>© <span id="year"></span> ScaleEngine AI • Toate drepturile rezervate</div>
+      <div style="display:flex;gap:10px;align-items:center">
+        <a href="#" class="badge" style="border-color:rgba(59,130,246,.5)">Politica de confidențialitate</a>
+        <a href="#" class="badge" style="border-color:rgba(59,130,246,.5)">Termeni & condiții</a>
+      </div>
+    </div>
+  </footer>  <!-- Buton plutitor WhatsApp -->  <a class="float-wa btn primary" href="https://wa.me/40772097020" target="_blank" rel="noopener" aria-label="Scrie-ne pe WhatsApp">
+    <!-- icon WhatsApp simplificat -->
+    <svg width="18" height="18" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M20.52 3.48A11.94 11.94 0 0 0 2.1 19.44L1 23l3.67-1.06A11.94 11.94 0 1 0 20.52 3.48Z" stroke="#00111a" stroke-width="1.6"/><path d="M8.3 7.9c-.2-.5-.5-.5-.7-.5H7c-.2 0-.5.1-.8.4-.3.2-1 .8-1 2s1 2.3 1.2 2.5c.3.3 2 3.1 4.8 4.3 2.4 1 2.9.8 3.5.8.5 0 1.7-.7 1.9-1.5.2-.8.2-1.3.1-1.5-.1-.2-.4-.3-.8-.5-.4-.2-2.3-1.1-2.6-1.2-.3-.1-.6-.2-.8.2-.2.5-.9 1.2-1.1 1.4-.2.2-.4.2-.8 0s-1.6-.6-3-2c-1.1-1.1-1.9-2.4-2.1-2.8-.2-.4 0-.6.2-.8.2-.2.5-.6.7-.8.2-.3.3-.5.4-.7 0-.2 0-.4 0-.5Z" fill="#00111a"/></svg>
+    <span style="font-weight:700">WhatsApp</span>
+  </a>  <script>
+    // anul curent
+    document.getElementById('year').textContent = new Date().getFullYear();
+
+    // Trimite formularul în WhatsApp (gratuit, fără backend)
+    function sendWhatsApp(e){
+      e.preventDefault();
+      var nume = document.getElementById('nume').value.trim();
+      var tel  = document.getElementById('telefon').value.trim();
+      var msg  = document.getElementById('mesaj').value.trim();
+
+      // ⚠ Schimbă cu numărul tău (format internațional, fără 0 din față)
+      var phone = '40772097020';
+
+      var text = encodeURIComponent(
+        'Salut! Sunt ' + nume + ' (' + tel + '). ' +
+        (msg ? ('\n' + msg) : '') +
+        '\nVreau o discuție despre automatizări cu AI.'
+      );
+      var url = 'https://wa.me/' + phone + '?text=' + text;
+      window.open(url, '_blank', 'noopener');
+      document.getElementById('statusMsg').textContent = 'Deschidem WhatsApp…';
+      return false;
+    }
+  </script></body>
+</html>
